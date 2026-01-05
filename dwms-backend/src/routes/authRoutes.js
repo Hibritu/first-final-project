@@ -2,6 +2,7 @@ const express = require("express");
 const {
   register,
   verifyOtp,
+  resendOtp,
   login,
   ping,
 } = require("../controllers/authController");
@@ -12,7 +13,7 @@ const router = express.Router();
  * @swagger
  * /auth/register:
  *   post:
- *     summary: Register a new user (Citizen, Collector, or MunicipalStaff) and send OTP to email
+ *     summary: Register a new user (Citizen, Sub-City Admin, City-Admin, or Association leader) and send OTP to email
  *     tags: [Auth]
  *     requestBody:
  *       required: true
@@ -37,7 +38,7 @@ const router = express.Router();
  *                 example: 123456
  *               role:
  *                 type: string
- *                 description: Must be one of [Citizen, Collector, MunicipalStaff]
+ *                 description: Must be one of [Citizen, Sub-City Admin, City-Admin, Association leader]
  *                 example: Citizen
  *     responses:
  *       200:
@@ -80,6 +81,36 @@ router.post("/register", register);
  *         description: User not found
  */
 router.post("/verify-otp", verifyOtp);
+
+/**
+ * @swagger
+ * /auth/resend-otp:
+ *   post:
+ *     summary: Resend OTP code to user's email
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 example: hibritu@gmail.com
+ *     responses:
+ *       200:
+ *         description: New OTP sent to email successfully
+ *       400:
+ *         description: Email is already verified or invalid request
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Server error
+ */
+router.post("/resend-otp", resendOtp);
 
 /**
  * @swagger

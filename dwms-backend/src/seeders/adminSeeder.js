@@ -15,12 +15,11 @@ async function seedAdmin() {
 
     const query = `
       INSERT INTO users (name, email, password, role, is_verified)
-      VALUES ($1, $2, $3, $4, true)
-      ON CONFLICT (email)
-      DO UPDATE SET
-        name = EXCLUDED.name,
-        password = EXCLUDED.password,
-        role = EXCLUDED.role,
+      VALUES (?, ?, ?, ?, true)
+      ON DUPLICATE KEY UPDATE
+        name = VALUES(name),
+        password = VALUES(password),
+        role = VALUES(role),
         is_verified = true,
         updated_at = NOW();
     `;

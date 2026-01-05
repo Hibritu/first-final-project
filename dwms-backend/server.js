@@ -6,6 +6,10 @@ const pool = require("./src/config/db");
 const { swaggerUi, specs } = require("./src/swagger");
 const authRoutes = require("./src/routes/authRoutes");
 const wasteRoutes = require("./src/routes/wasteRoutes");
+const customerRoutes = require("./src/routes/customerRoutes");
+const associationRoutes = require("./src/routes/associationRoutes");
+const cityRoutes = require("./src/routes/cityRoutes");
+const adminRoutes = require("./src/routes/adminRoutes");
 
 const app = express();
 
@@ -21,8 +25,8 @@ app.get("/", (req, res) => {
 // Database Test
 app.get("/db-test", async (req, res) => {
   try {
-    const result = await pool.query("SELECT NOW()");
-    res.json(result.rows);
+    const [rows] = await pool.query("SELECT NOW() as current_time");
+    res.json(rows);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -34,6 +38,10 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs));
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/waste", wasteRoutes);
+app.use("/api/customer", customerRoutes);
+app.use("/api/association", associationRoutes);
+app.use("/api/city", cityRoutes);
+app.use("/api/admin", adminRoutes);
 // Start Server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

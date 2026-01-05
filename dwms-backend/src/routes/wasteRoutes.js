@@ -63,7 +63,7 @@ router.post("/create", authenticate, authorize("Citizen"),upload.single("nationa
  * @swagger
  * /waste/list:
  *   get:
- *     summary: List all waste pickup requests (Citizen sees own, Admin sees all)
+ *     summary: List all waste pickup requests (Citizen sees own, Sub-City Admin, City-Admin and Admin see all)
  *     tags: [Waste Requests]
  *     security:
  *       - bearerAuth: []
@@ -73,13 +73,13 @@ router.post("/create", authenticate, authorize("Citizen"),upload.single("nationa
  *       401:
  *         description: Unauthorized
  */
-router.get("/list", authenticate, authorize("Citizen","Admin"),listRequests);
+router.get("/list", authenticate, authorize("Citizen", "Sub-City Admin", "City-Admin", "Admin", "Association leader"), listRequests);
 
 /**
  * @swagger
  * /waste/update-status/{id}:
  *   patch:
- *     summary: Update waste request status (Admin only)
+ *     summary: Update waste request status (Sub-City Admin, City-Admin or Admin only)
  *     tags: [Waste Requests]
  *     security:
  *       - bearerAuth: []
@@ -109,14 +109,14 @@ router.get("/list", authenticate, authorize("Citizen","Admin"),listRequests);
  *       400:
  *         description: Invalid status
  *       403:
- *         description: Forbidden (Only Admin can update)
+ *         description: Forbidden (Only Sub-City Admin, City-Admin or Admin can update)
  *       404:
  *         description: Request not found
  */
 router.patch(
   "/update-status/:id",
   authenticate,
-  authorize("Admin"),
+  authorize("Sub-City Admin", "City-Admin", "Admin"),
   updateStatus
 );
 
