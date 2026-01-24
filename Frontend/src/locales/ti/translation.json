@@ -1,0 +1,45 @@
+{
+  "welcome": "እንኳን ደህና መጡ",
+  "home": {
+    "hero": {
+      "badge": "ናይ ብልሂ ምርቃብ",
+      "title": "ናይ ንጹሕ ከተማታ\nናይ ዝለዓለ ህይወት",
+      "subtitle": "ናይ ብልሂ ምርቃብ ጥራሕ፣ ኣእምሮ ክትከታትን እንከልን፣ ህዝቢ ክትሕውዕ።",
+      "primaryCta": "ንምእታው",
+      "secondaryCta": "ዝያታት ክትረኽቦ"
+    },
+    "features": {
+      "items": {
+        "smartCollection": {
+          "title": "ናይ ብልሂ ምርቃብ",
+          "desc": "ናይ ብልሂ ምርቃብ ጥራሕ በሰከንድ ክትሰርልን ክትከታትን ክትእዝ።"
+        },
+        "communityDriven": {
+          "title": "ህዝቢ ኣብ ልዕሊ",
+          "desc": "ኣብ ኣንድ ቦታ ህዝቢ፣ ማህበርን ናይ ምርቃብ ክትሰርልን ክትእዝ።"
+        },
+        "analytics": {
+          "title": "ኣናላይሲስ",
+          "desc": "ኣብ ብልሂ እዩ ኣእምሮ ክትረኽቦ።"
+        },
+        "secure": {
+          "title": "ደህንነት",
+          "desc": "ኣብ ኣእምሮ ደህንነትን ደረጃ።"
+        }
+      }
+    },
+    "stats": {
+      "requests": "ጥራሕ",
+      "cities": "ከተማታ",
+      "users": "ተጠቃሚታት",
+      "satisfaction": "ኣረክቦ"
+    }
+  },
+  "nav": {
+    "dashboard": "ዳሽቦርድ",
+    "profile": "መገለጺ",
+    "logout": "ይውጡ",
+    "login": "ይግቡ",
+    "register": "ይመዝገቡ"
+  }
+}

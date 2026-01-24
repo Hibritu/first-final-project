@@ -1,0 +1,29 @@
+{
+  "welcome": "Soo dhawoow",
+  "login": "Soo gal",
+  "register": "Diwaan geli",
+  "dashboard": "Dashboard",
+  "auth": {
+    "loginSuccess": "Soo galidii waa lagu guuleystay",
+    "loginFailed": "Magaca ama furaha waa khalad ah",
+    "registerSuccess": "Diwaangelinta waa lagu guuleystay",
+    "otpSent": "OTP ayaa lagu diray telefoonkaaga",
+    "otpVerified": "OTP waa la xaqiijiyay",
+    "passwordReset": "Linkka beddelida furaha waa la diray"
+  },
+  "waste": {
+    "requestCreated": "Codsi xirmooyin ah waa la abuuray",
+    "requestUpdated": "Xaaladda codsi waa la beddelay",
+    "requestsFound": "Codsiyo laga helay",
+    "noRequests": "Codsiyo laga helayn"
+  },
+  "customer": {
+    "profileUpdated": "Profile-ka waa la cusboonaysiiyay",
+    "requestSent": "Codsi macaamil ah waa la diray"
+  },
+  "admin": {
+    "leaderApproved": "Hogaamiye urur ah waa la ansixiyay",
+    "leaderRejected": "Hogaamiye urur ah waa laga reebay",
+    "leadersFound": "Hogaamiyaal urur ah laga helay"
+  }
+}

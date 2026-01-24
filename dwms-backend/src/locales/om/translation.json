@@ -1,0 +1,29 @@
+{
+  "welcome": "Baga nagaan dhuftan",
+  "login": "Seeni",
+  "register": "Galmaa'i",
+  "dashboard": "Daashibordii",
+  "auth": {
+    "loginSuccess": "Seeniin milkaa'e",
+    "loginFailed": "Maqaan sirrii hin taane",
+    "registerSuccess": "Galmaa'iin milkaa'e",
+    "otpSent": "OTP bilbila keessan ergame",
+    "otpVerified": "OTP sirrii ta'e",
+    "passwordReset": "Jecha icciitii ergame"
+  },
+  "waste": {
+    "requestCreated": "Qophii ho'aa deebii galchuun uume",
+    "requestUpdated": "Akkaataa qophii jijjiirame",
+    "requestsFound": "Gaaffiiwwan argaman",
+    "noRequests": "Gaaffiiwwan hin argamne"
+  },
+  "customer": {
+    "profileUpdated": "Miiraan sirrii ta'e",
+    "requestSent": "Gaaffii fayyadamaa ergame"
+  },
+  "admin": {
+    "leaderApproved": "Murtii waldaan icciite",
+    "leaderRejected": "Murtii waldaan hincabse",
+    "leadersFound": "Murtiiwwan waldaa argaman"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "welcome": "እንኳን ደህና መጡ",
+  "login": "ይግቡ",
+  "register": "ይመዝገቡ",
+  "dashboard": "ዳሽቦርድ",
+  "auth": {
+    "loginSuccess": "መግቢያ ተሳክቷል",
+    "loginFailed": "የተሳለፈ መለያ",
+    "registerSuccess": "ምዝግጅት ተሳክቷል",
+    "otpSent": "ኦቲፒ ወደ ስልክዎ ተልኳል",
+    "otpVerified": "ኦቲፒ በተሳካ ሁኔታ ተረጋገጠ",
+    "passwordReset": "የይለፍ ቃል እስኪዳን ተልኳል"
+  },
+  "waste": {
+    "requestCreated": "የእቃ ማስወጣት ጥያቄ ተፈጥሯል",
+    "requestUpdated": "የጥያቄ ሁኔታ ተሻሽሏል",
+    "requestsFound": "ጥያቄዎች ተገኙ",
+    "noRequests": "ጥያቄዎች አልተገኙም"
+  },
+  "customer": {
+    "profileUpdated": "መገለጫ በተሳካ ሁኔታ ተሻሽሏል",
+    "requestSent": "የደንበኛ ጥያቄ ተልኳል"
+  },
+  "admin": {
+    "leaderApproved": "የማህበር አለቃ ተፀውዖል",
+    "leaderRejected": "የማህበር አለቃ ተከለከለ",
+    "leadersFound": "የማህበር አለቃዎች ተገኙ"
+  }
+}

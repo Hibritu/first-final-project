@@ -22,19 +22,19 @@ const Login = () => {
       // Redirect based on role
       const user = JSON.parse(atob(localStorage.getItem('token').split('.')[1]))
       switch (user.role) {
-        case 'Citizen':
+        case 'CITIZEN':
           navigate('/customer/dashboard')
           break
-        case 'Association leader':
+        case 'ASSOCIATION_LEADER':
           navigate('/association/dashboard')
           break
-        case 'Admin':
+        case 'ADMIN':
           navigate('/admin/dashboard')
           break
-        case 'City-Admin':
+        case 'CITY_ADMIN':
           navigate('/city/dashboard')
           break
-        case 'Sub-City Admin':
+        case 'SUB_CITY_ADMIN':
           navigate('/subcity/dashboard')
           break
         default:
@@ -86,6 +86,11 @@ const Login = () => {
               Don't have an account?{' '}
               <Link to="/register" className="text-primary-600 hover:underline">
                 Sign up
+              </Link>
+            </p>
+            <p className="mt-2 text-center text-sm text-gray-600">
+              <Link to="/forgot-password" className="text-primary-600 hover:underline">
+                Forgot your password?
               </Link>
             </p>
           </div>

@@ -10,7 +10,7 @@ const Register = () => {
     name: '',
     email: '',
     password: '',
-    role: 'Citizen'
+    role: 'CITIZEN'
   })
   const [loading, setLoading] = useState(false)
   const { register } = useAuth()
@@ -77,10 +77,10 @@ const Register = () => {
                   onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                   required
                 >
-                  <option value="Citizen">Citizen</option>
-                  <option value="Sub-City Admin">Sub-City Admin</option>
-                  <option value="City-Admin">City-Admin</option>
-                  <option value="Association leader">Association leader</option>
+                  <option value="CITIZEN">Citizen</option>
+                  <option value="SUB_CITY_ADMIN">Sub-City Admin</option>
+                  <option value="CITY_ADMIN">City Admin</option>
+                  <option value="ASSOCIATION_LEADER">Association Leader</option>
                 </select>
               </div>
               <button

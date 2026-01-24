@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import Navbar from '../../components/Navbar'
-import Footer from '../../components/Footer'
+import CityLayout from '../../components/CityLayout'
 import api from '../../services/api'
 import toast from 'react-hot-toast'
 import { Plus, Edit, Trash2, X } from 'lucide-react'
@@ -98,25 +97,27 @@ const Policies = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <Navbar />
-      <main className="flex-grow py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+    <CityLayout
+      title="City Policies"
+      subtitle="View and manage city policies and regulations"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">City Policies</h1>
+          </div>
+          <button
+            onClick={handleCreate}
+            className="btn-primary flex items-center"
           >
-            <div className="flex justify-between items-center mb-8">
-              <h1 className="text-3xl font-bold text-gray-900">City Policies</h1>
-              <button
-                onClick={handleCreate}
-                className="btn-primary flex items-center"
-              >
-                <Plus className="w-4 h-4 mr-2" />
-                Create Policy
-              </button>
-            </div>
+            <Plus className="w-4 h-4 mr-2" />
+            Create Policy
+          </button>
+        </div>
             
             <div className="space-y-4">
               {policies.length === 0 ? (
@@ -171,8 +172,6 @@ const Policies = () => {
               )}
             </div>
           </motion.div>
-        </div>
-      </main>
 
       {/* Create/Edit Modal */}
       {showModal && (
@@ -278,9 +277,7 @@ const Policies = () => {
           </motion.div>
         </div>
       )}
-
-      <Footer />
-    </div>
+    </CityLayout>
   )
 }
 

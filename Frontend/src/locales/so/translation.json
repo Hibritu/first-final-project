@@ -1,0 +1,45 @@
+{
+  "welcome": "Soo dhawoow",
+  "home": {
+    "hero": {
+      "badge": "Xirmooyin smart ah",
+      "title": "Magaalooyin nadiif ah\nNolol wanaagsan",
+      "subtitle": "Codso xirmooyin la soo diro, socdaalka raadi, oo ay bulshadu nadiif tahay.",
+      "primaryCta": "Bilow",
+      "secondaryCta": "Wax ka baro"
+    },
+    "features": {
+      "items": {
+        "smartCollection": {
+          "title": "Xirmooyin smart ah",
+          "desc": "Abuurista xirmooyinka la soo diro ee daqiiqo ah."
+        },
+        "communityDriven": {
+          "title": "Bulshada ku tiirsan",
+          "desc": "Kuwa deggan, ururo iyo xirmooyin hal meel isku xidhan."
+        },
+        "analytics": {
+          "title": "Cilmi-baaris",
+          "desc": "Adeegga wanaagsan iyo kala duwanaanshaha si cad fiiri."
+        },
+        "secure": {
+          "title": "Aamin ah",
+          "desc": "Adeeg aamin ah oo xogta lagu ilaaliyo."
+        }
+      }
+    },
+    "stats": {
+      "requests": "Codsiyo",
+      "cities": "Magaalooyin",
+      "users": "Isticmaaleyaasha",
+      "satisfaction": "Rajo"
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "logout": "Ka bax",
+    "login": "Soo gal",
+    "register": "Diwaan geli"
+  }
+}

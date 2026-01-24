@@ -1,0 +1,45 @@
+{
+  "welcome": "Baga nagaan dhuftan",
+  "home": {
+    "hero": {
+      "badge": "Qophii ho'aa addaa",
+      "title": "Magaalaa qulqulluu\nJireenya gaariidha",
+      "subtitle": "Qophii ho'aa deebii galchee, guutuu isaa gaggeeffadhu, fi magaalaa keessan qulqulluu ta'ifadhu.",
+      "primaryCta": "Eegali",
+      "secondaryCta": "Barbaadi"
+    },
+    "features": {
+      "items": {
+        "smartCollection": {
+          "title": "Qophii ho'aa addaa",
+          "desc": "Qophii ho'aa deebii galchuuf gaggeeffamaa sa'aatii tokko keessatti uumu."
+        },
+        "communityDriven": {
+          "title": "Waajjirraa keessan",
+          "desc": "Gamaataa, waldaa fi qophii ho'aa deebii galchuuf tokkotti walitti qabxii."
+        },
+        "analytics": {
+          "title": "Gabaabaa",
+          "desc": "Adeemsa gaariii fi sirna adda addaa ilaaluuf gabaabaa."
+        },
+        "secure": {
+          "title": "Dhangaasa",
+          "desc": "Miira sirrii fi deebii hojii sirrii."
+        }
+      }
+    },
+    "stats": {
+      "requests": "Gaaffiiwwan",
+      "cities": "Magaaloota",
+      "users": "Fayyadamtoota",
+      "satisfaction": "Falmii"
+    }
+  },
+  "nav": {
+    "dashboard": "Daashibordii",
+    "profile": "Miira",
+    "logout": "Baha",
+    "login": "Seeni",
+    "register": "Galmaa'i"
+  }
+}

@@ -36,44 +36,41 @@ const router = express.Router();
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                   example: true
- *                 data:
- *                   type: object
+ *               allOf:
+ *                 - $ref: '#/components/schemas/Success'
+ *                 - type: object
  *                   properties:
- *                     total_waste_collected_kg:
- *                       type: integer
- *                       example: 98450
- *                     subcities_with_delays:
- *                       type: array
- *                       items:
- *                         type: object
- *                         properties:
- *                           subcity_id:
- *                             type: integer
- *                             example: 3
- *                           delay_days:
- *                             type: integer
- *                             example: 2
- *                     resource_shortage_alerts:
- *                       type: integer
- *                       example: 1
- *                     trend:
+ *                     data:
  *                       type: object
  *                       properties:
- *                         weekly_avg_kg:
+ *                         total_waste_collected_kg:
  *                           type: integer
- *                           example: 92000
- *                         monthly_avg_kg:
- *                           type: integer
- *                           example: 385000
+ *                           example: 98450
+ *                         subcities_with_delays:
+ *                           type: array
+ *                           items:
+ *                             type: object
+ *                             properties:
+ *                               subcity_id:
+ *                                 type: integer
+ *                                 example: 3
+ *                               delay_days:
+ *                                 type: integer
+ *                                 example: 2
  *       401:
  *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       403:
+ *         description: Access denied
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
-router.get("/dashboard", authenticate, authorize("City-Admin", "Admin"), getDashboard);
+router.get("/dashboard", authenticate, authorize("CITY_ADMIN", "ADMIN"), getDashboard);
 
 /**
  * @swagger
@@ -89,35 +86,28 @@ router.get("/dashboard", authenticate, authorize("City-Admin", "Admin"), getDash
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                   example: true
- *                 data:
- *                   type: array
- *                   items:
- *                     type: object
- *                     properties:
- *                       subcity_id:
- *                         type: integer
- *                         example: 1
- *                       name:
- *                         type: string
- *                         example: "Sub City A"
- *                       kebele_count:
- *                         type: integer
- *                         example: 7
- *                       pending_collections:
- *                         type: integer
- *                         example: 2
- *                       resource_utilization_percent:
- *                         type: integer
- *                         example: 78
+ *               allOf:
+ *                 - $ref: '#/components/schemas/Success'
+ *                 - type: object
+ *                   properties:
+ *                     data:
+ *                       type: array
+ *                       items:
+ *                         $ref: '#/components/schemas/SubCity'
  *       401:
  *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       403:
+ *         description: Access denied
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
-router.get("/subcities", authenticate, authorize("City-Admin", "Admin"), getSubCities);
+router.get("/subcities", authenticate, authorize("CITY_ADMIN", "ADMIN"), getSubCities);
 
 /**
  * @swagger
@@ -198,7 +188,7 @@ router.get("/subcities", authenticate, authorize("City-Admin", "Admin"), getSubC
  *       404:
  *         description: Sub-city not found
  */
-router.get("/subcity/:id/summary", authenticate, authorize("City-Admin", "Admin"), getSubCitySummary);
+router.get("/subcity/:id/summary", authenticate, authorize("CITY_ADMIN", "ADMIN"), getSubCitySummary);
 
 /**
  * @swagger
@@ -264,7 +254,7 @@ router.get("/subcity/:id/summary", authenticate, authorize("City-Admin", "Admin"
  *       401:
  *         description: Unauthorized
  */
-router.get("/resource-requests", authenticate, authorize("City-Admin", "Admin"), getResourceRequests);
+router.get("/resource-requests", authenticate, authorize("CITY_ADMIN", "ADMIN"), getResourceRequests);
 
 /**
  * @swagger
@@ -307,7 +297,7 @@ router.get("/resource-requests", authenticate, authorize("City-Admin", "Admin"),
  *       404:
  *         description: Resource request not found
  */
-router.patch("/resource-requests/:id", authenticate, authorize("City-Admin", "Admin"), updateResourceRequest);
+router.patch("/resource-requests/:id", authenticate, authorize("CITY_ADMIN", "ADMIN"), updateResourceRequest);
 
 /**
  * @swagger
@@ -368,123 +358,13 @@ router.patch("/resource-requests/:id", authenticate, authorize("City-Admin", "Ad
  *       401:
  *         description: Unauthorized
  */
-router.get("/policies", authenticate, authorize("City-Admin", "Admin"), getPolicies);
+router.get("/policies", authenticate, authorize("CITY_ADMIN", "ADMIN"), getPolicies);
 
-/**
- * @swagger
- * /city/policies:
- *   post:
- *     summary: Create a new policy
- *     tags: [City Management]
- *     security:
- *       - bearerAuth: []
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             required:
- *               - title
- *               - description
- *             properties:
- *               title:
- *                 type: string
- *                 example: "Waste Collection Schedule Policy"
- *               category:
- *                 type: string
- *                 example: "Collection"
- *               description:
- *                 type: string
- *                 example: "All waste must be collected within 24 hours of request"
- *               effective_date:
- *                 type: string
- *                 format: date
- *                 example: "2025-01-01"
- *               status:
- *                 type: string
- *                 enum: [Active, Inactive]
- *                 example: "Active"
- *     responses:
- *       201:
- *         description: Policy created successfully
- *       400:
- *         description: Bad request
- *       401:
- *         description: Unauthorized
- */
-router.post("/policies", authenticate, authorize("City-Admin", "Admin"), createPolicy);
+router.post("/policies", authenticate, authorize("CITY_ADMIN", "ADMIN"), createPolicy);
 
-/**
- * @swagger
- * /city/policies/{id}:
- *   patch:
- *     summary: Update a policy
- *     tags: [City Management]
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: id
- *         schema:
- *           type: integer
- *         required: true
- *         description: Policy ID
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               title:
- *                 type: string
- *               category:
- *                 type: string
- *               description:
- *                 type: string
- *               effective_date:
- *                 type: string
- *                 format: date
- *               status:
- *                 type: string
- *                 enum: [Active, Inactive]
- *     responses:
- *       200:
- *         description: Policy updated successfully
- *       400:
- *         description: Bad request
- *       401:
- *         description: Unauthorized
- *       404:
- *         description: Policy not found
- */
-router.patch("/policies/:id", authenticate, authorize("City-Admin", "Admin"), updatePolicy);
+router.patch("/policies/:id", authenticate, authorize("CITY_ADMIN", "ADMIN"), updatePolicy);
 
-/**
- * @swagger
- * /city/policies/{id}:
- *   delete:
- *     summary: Delete a policy
- *     tags: [City Management]
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: path
- *         name: id
- *         schema:
- *           type: integer
- *         required: true
- *         description: Policy ID
- *     responses:
- *       200:
- *         description: Policy deleted successfully
- *       401:
- *         description: Unauthorized
- *       404:
- *         description: Policy not found
- */
-router.delete("/policies/:id", authenticate, authorize("City-Admin", "Admin"), deletePolicy);
+router.delete("/policies/:id", authenticate, authorize("CITY_ADMIN", "ADMIN"), deletePolicy);
 
 module.exports = router;
 

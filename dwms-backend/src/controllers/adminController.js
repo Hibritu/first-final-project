@@ -1,23 +1,23 @@
 const pool = require("../config/db");
 
-// Get pending Association leaders (not approved yet)
+// Get pending Association leaders (new schema: leaders not linked in association_leaders yet)
 const getPendingAssociationLeaders = async (req, res) => {
   try {
     const [rows] = await pool.query(
       `SELECT 
-        u.id,
+        u.user_id,
         u.name,
         u.email,
         u.role,
         u.is_verified,
-        u.is_approved,
         u.created_at,
-        a.id as association_id,
+        a.association_id as association_id,
         a.name as association_name
       FROM users u
-      LEFT JOIN associations a ON u.id = a.leader_id
-      WHERE u.role = 'Association leader' 
-      AND (u.is_approved IS NULL OR u.is_approved = FALSE)
+      LEFT JOIN association_leaders al ON u.user_id = al.user_id
+      LEFT JOIN associations a ON al.association_id = a.association_id
+      WHERE u.role = 'ASSOCIATION_LEADER'
+      AND al.user_id IS NULL
       ORDER BY u.created_at DESC`
     );
 
@@ -35,10 +35,10 @@ const getPendingAssociationLeaders = async (req, res) => {
   }
 };
 
-// Approve Association leader and create association
+// Approve Association leader and create association (new schema)
 const approveAssociationLeader = async (req, res) => {
   try {
-    const { leader_id, association_name, sub_city, kebele_ids } = req.body;
+    const { leader_id, association_name, sub_city_id } = req.body;
 
     if (!leader_id) {
       return res.status(400).json({
@@ -49,7 +49,7 @@ const approveAssociationLeader = async (req, res) => {
 
     // Check if leader exists and has correct role
     const [leaderRows] = await pool.query(
-      "SELECT id, name, email, role, is_approved FROM users WHERE id = ?",
+      "SELECT user_id, name, email, role FROM users WHERE user_id = ?",
       [leader_id]
     );
 
@@ -62,17 +62,10 @@ const approveAssociationLeader = async (req, res) => {
 
     const leader = leaderRows[0];
 
-    if (leader.role !== "Association leader") {
+    if (leader.role !== "ASSOCIATION_LEADER") {
       return res.status(400).json({
         success: false,
         error: "User is not an Association leader"
-      });
-    }
-
-    if (leader.is_approved) {
-      return res.status(400).json({
-        success: false,
-        error: "Association leader is already approved"
       });
     }
 
@@ -80,54 +73,53 @@ const approveAssociationLeader = async (req, res) => {
     await pool.query("START TRANSACTION");
 
     try {
-      // Approve the leader
-      await pool.query(
-        "UPDATE users SET is_approved = TRUE WHERE id = ?",
+      // Check if leader already linked
+      const [existingLink] = await pool.query(
+        "SELECT association_id FROM association_leaders WHERE user_id = ? LIMIT 1",
         [leader_id]
       );
 
-      // Create association if name provided
-      let associationId = null;
-      if (association_name) {
-        // Check if leader already has an association
-        const [existingAssoc] = await pool.query(
-          "SELECT id FROM associations WHERE leader_id = ?",
-          [leader_id]
-        );
-
-        if (existingAssoc.length === 0) {
-          const [result] = await pool.query(
-            `INSERT INTO associations (name, leader_id, sub_city)
-             VALUES (?, ?, ?)`,
-            [association_name, leader_id, sub_city || null]
-          );
-          associationId = result.insertId;
-
-          // Assign kebeles if provided
-          if (kebele_ids && Array.isArray(kebele_ids) && kebele_ids.length > 0) {
-            const placeholders = kebele_ids.map(() => "?").join(",");
-            const [kebeleRows] = await pool.query(
-              `SELECT id FROM kebeles WHERE id IN (${placeholders})`,
-              kebele_ids
-            );
-
-            const validKebeleIds = kebeleRows.map(k => k.id);
-            if (validKebeleIds.length > 0) {
-              const insertValues = validKebeleIds.map(kebeleId => [associationId, kebeleId]);
-              const valuesPlaceholders = insertValues.map(() => "(?, ?)").join(",");
-              const flatValues = insertValues.flat();
-
-              await pool.query(
-                `INSERT INTO association_kebeles (association_id, kebele_id)
-                 VALUES ${valuesPlaceholders}`,
-                flatValues
-              );
-            }
+      if (existingLink.length) {
+        await pool.query("COMMIT");
+        return res.json({
+          success: true,
+          message: "Association leader already linked",
+          data: {
+            leader_id: leader_id,
+            association_id: existingLink[0].association_id
           }
-        } else {
-          associationId = existingAssoc[0].id;
-        }
+        });
       }
+
+      if (!association_name) {
+        await pool.query("ROLLBACK");
+        return res.status(400).json({
+          success: false,
+          error: "association_name is required"
+        });
+      }
+
+      const parsedSubCityId = Number.isFinite(Number.parseInt(sub_city_id, 10))
+        ? Number.parseInt(sub_city_id, 10)
+        : null;
+
+      const [assocResult] = await pool.query(
+        `INSERT INTO associations (name, sub_city_id)
+         VALUES (?, ?)`,
+        [association_name, parsedSubCityId]
+      );
+
+      const associationId = assocResult.insertId;
+
+      const [firstNameRaw, ...lastNameParts] = String(leader.name || "").trim().split(" ");
+      const firstName = firstNameRaw || "Leader";
+      const lastName = lastNameParts.join(" ") || "";
+
+      await pool.query(
+        `INSERT INTO association_leaders (user_id, association_id, first_name, last_name)
+         VALUES (?, ?, ?, ?)`,
+        [leader_id, associationId, firstName, lastName]
+      );
 
       await pool.query("COMMIT");
 
@@ -152,7 +144,7 @@ const approveAssociationLeader = async (req, res) => {
   }
 };
 
-// Reject/Unapprove Association leader
+// Reject/Unapprove Association leader (new schema: remove association_leaders link)
 const rejectAssociationLeader = async (req, res) => {
   try {
     const { leader_id } = req.body;
@@ -165,7 +157,7 @@ const rejectAssociationLeader = async (req, res) => {
     }
 
     const [leaderRows] = await pool.query(
-      "SELECT id, role, is_approved FROM users WHERE id = ?",
+      "SELECT user_id, role FROM users WHERE user_id = ?",
       [leader_id]
     );
 
@@ -176,17 +168,14 @@ const rejectAssociationLeader = async (req, res) => {
       });
     }
 
-    if (leaderRows[0].role !== "Association leader") {
+    if (leaderRows[0].role !== "ASSOCIATION_LEADER") {
       return res.status(400).json({
         success: false,
         error: "User is not an Association leader"
       });
     }
 
-    await pool.query(
-      "UPDATE users SET is_approved = FALSE WHERE id = ?",
-      [leader_id]
-    );
+    await pool.query("DELETE FROM association_leaders WHERE user_id = ?", [leader_id]);
 
     res.json({
       success: true,
@@ -201,33 +190,33 @@ const rejectAssociationLeader = async (req, res) => {
   }
 };
 
-// Get all Association leaders (approved and pending)
+// Get all Association leaders (approved and pending in new schema)
 const getAllAssociationLeaders = async (req, res) => {
   try {
     const { status } = req.query; // 'approved', 'pending', or undefined for all
 
     let query = `
       SELECT 
-        u.id,
+        u.user_id,
         u.name,
         u.email,
         u.role,
         u.is_verified,
-        u.is_approved,
         u.created_at,
-        a.id as association_id,
+        a.association_id as association_id,
         a.name as association_name
       FROM users u
-      LEFT JOIN associations a ON u.id = a.leader_id
-      WHERE u.role = 'Association leader'
+      LEFT JOIN association_leaders al ON u.user_id = al.user_id
+      LEFT JOIN associations a ON al.association_id = a.association_id
+      WHERE u.role = 'ASSOCIATION_LEADER'
     `;
 
     const params = [];
 
     if (status === 'approved') {
-      query += " AND u.is_approved = TRUE";
+      query += " AND al.user_id IS NOT NULL";
     } else if (status === 'pending') {
-      query += " AND (u.is_approved IS NULL OR u.is_approved = FALSE)";
+      query += " AND al.user_id IS NULL";
     }
 
     query += " ORDER BY u.created_at DESC";

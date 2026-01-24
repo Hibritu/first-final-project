@@ -52,6 +52,30 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
+  const forgotPassword = async (email) => {
+    try {
+      await api.post('/auth/forgot-password', { email })
+      return { success: true }
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.error || 'Failed to request password reset'
+      }
+    }
+  }
+
+  const resetPassword = async (email, token, newPassword) => {
+    try {
+      await api.post('/auth/reset-password', { email, token, newPassword })
+      return { success: true }
+    } catch (error) {
+      return {
+        success: false,
+        error: error.response?.data?.error || 'Failed to reset password'
+      }
+    }
+  }
+
   const register = async (name, email, password, role) => {
     try {
       await api.post('/auth/register', { name, email, password, role })
@@ -103,6 +127,8 @@ export const AuthProvider = ({ children }) => {
     register,
     verifyOTP,
     resendOTP,
+    forgotPassword,
+    resetPassword,
     logout,
     isAuthenticated: !!token
   }

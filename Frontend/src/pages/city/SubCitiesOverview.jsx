@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Navbar from '../../components/Navbar'
-import Footer from '../../components/Footer'
+import CityLayout from '../../components/CityLayout'
 import api from '../../services/api'
 import toast from 'react-hot-toast'
 import { MapPin, AlertCircle } from 'lucide-react'
@@ -41,14 +40,10 @@ const SubCitiesOverview = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <Navbar />
-      <main className="flex-grow py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">Sub-Cities Overview</h1>
-            <p className="text-gray-600 mt-2">Overview of all sub-cities in the city</p>
-          </div>
+    <CityLayout
+      title="Sub-Cities Overview"
+      subtitle="Overview of all sub-cities in the city"
+    >
 
           <div className="card">
             <div className="overflow-x-auto">
@@ -113,10 +108,7 @@ const SubCitiesOverview = () => {
               </table>
             </div>
           </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
+    </CityLayout>
   )
 }
 

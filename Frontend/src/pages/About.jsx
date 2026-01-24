@@ -7,26 +7,22 @@ const About = () => {
       <Navbar />
       <main className="flex-grow py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold mb-8">About Us</h1>
-          <div className="space-y-6 text-gray-700">
+          <h1 className="text-4xl font-bold mb-8">About</h1>
+          <div className="space-y-6 text-gray-700 dark:text-slate-200">
             <p className="text-lg">
-              The Digital Waste Management System (DWMS) is a comprehensive platform designed to
-              revolutionize waste collection and management in modern cities. Our mission is to create
-              a cleaner, more sustainable environment through technology-driven solutions.
+              Digital Waste Management System (DWMS) helps cities, associations, and citizens coordinate waste collection and improve service delivery.
             </p>
             <h2 className="text-2xl font-semibold mt-8">Our Mission</h2>
             <p>
-              To provide an efficient, transparent, and user-friendly waste management system that
-              connects citizens, waste collection associations, and municipal administrators in a
-              seamless digital ecosystem.
+              Make waste collection smarter, faster, and more transparent through digital requests, tracking, and reporting.
             </p>
             <h2 className="text-2xl font-semibold mt-8">Key Benefits</h2>
             <ul className="list-disc list-inside space-y-2">
-              <li>Streamlined waste collection request process</li>
-              <li>Real-time tracking and status updates</li>
-              <li>Data-driven insights for better resource allocation</li>
-              <li>Improved coordination between all stakeholders</li>
-              <li>Environmental sustainability through efficient waste management</li>
+              <li>Streamlined waste request submission and tracking</li>
+              <li>Real-time visibility into service status</li>
+              <li>Better insights for city planning and operations</li>
+              <li>Improved coordination between stakeholders</li>
+              <li>Support for cleaner and more sustainable cities</li>
             </ul>
           </div>
         </div>

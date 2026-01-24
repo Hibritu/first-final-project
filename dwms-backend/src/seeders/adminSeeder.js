@@ -5,7 +5,7 @@ const pool = require("../config/db");
 const ADMIN_EMAIL = "admin@dwms.com";
 const ADMIN_PASSWORD = "Admin@123";
 const ADMIN_NAME = "System Admin";
-const ADMIN_ROLE = "Admin";
+const ADMIN_ROLE = "ADMIN";
 
 async function seedAdmin() {
   console.log(" ADMIN SEEDER FILE IS EXECUTING");
@@ -14,14 +14,13 @@ async function seedAdmin() {
     const hashedPassword = await bcrypt.hash(ADMIN_PASSWORD, 10);
 
     const query = `
-      INSERT INTO users (name, email, password, role, is_verified)
+      INSERT INTO users (name, email, password_hash, role, is_verified)
       VALUES (?, ?, ?, ?, true)
       ON DUPLICATE KEY UPDATE
         name = VALUES(name),
-        password = VALUES(password),
+        password_hash = VALUES(password_hash),
         role = VALUES(role),
-        is_verified = true,
-        updated_at = NOW();
+        is_verified = true
     `;
 
     await pool.query(query, [

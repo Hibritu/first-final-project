@@ -12,12 +12,14 @@ import Contact from './pages/Contact'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import VerifyOTP from './pages/VerifyOTP'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 
 // Customer Pages
 import CustomerDashboard from './pages/customer/CustomerDashboard'
 import CustomerProfile from './pages/customer/CustomerProfile'
 import SendRequest from './pages/customer/SendRequest'
-import CreateWasteRequest from './pages/customer/CreateWasteRequest'
+
 import WasteRequestsList from './pages/customer/WasteRequestsList'
 
 // Association Pages
@@ -53,12 +55,14 @@ function AppRoutes() {
             <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
             <Route path="/register" element={<PageTransition><Register /></PageTransition>} />
             <Route path="/verify-otp" element={<PageTransition><VerifyOTP /></PageTransition>} />
+            <Route path="/forgot-password" element={<PageTransition><ForgotPassword /></PageTransition>} />
+            <Route path="/reset-password" element={<PageTransition><ResetPassword /></PageTransition>} />
 
             {/* Customer Routes */}
             <Route
               path="/customer/dashboard"
               element={
-                <ProtectedRoute allowedRoles={['Citizen']}>
+                <ProtectedRoute allowedRoles={['CITIZEN']}>
                   <PageTransition><CustomerDashboard /></PageTransition>
                 </ProtectedRoute>
               }
@@ -66,7 +70,7 @@ function AppRoutes() {
             <Route
               path="/customer/profile"
               element={
-                <ProtectedRoute allowedRoles={['Citizen']}>
+                <ProtectedRoute allowedRoles={['CITIZEN']}>
                   <PageTransition><CustomerProfile /></PageTransition>
                 </ProtectedRoute>
               }
@@ -74,23 +78,16 @@ function AppRoutes() {
             <Route
               path="/customer/send-request"
               element={
-                <ProtectedRoute allowedRoles={['Citizen']}>
+                <ProtectedRoute allowedRoles={['CITIZEN']}>
                   <PageTransition><SendRequest /></PageTransition>
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="/customer/create-waste-request"
-              element={
-                <ProtectedRoute allowedRoles={['Citizen']}>
-                  <PageTransition><CreateWasteRequest /></PageTransition>
-                </ProtectedRoute>
-              }
-            />
+            
             <Route
               path="/customer/waste-requests"
               element={
-                <ProtectedRoute allowedRoles={['Citizen']}>
+                <ProtectedRoute allowedRoles={['CITIZEN']}>
                   <PageTransition><WasteRequestsList /></PageTransition>
                 </ProtectedRoute>
               }
@@ -100,7 +97,7 @@ function AppRoutes() {
             <Route
               path="/association/dashboard"
               element={
-                <ProtectedRoute allowedRoles={['Association leader']}>
+                <ProtectedRoute allowedRoles={['ASSOCIATION_LEADER']}>
                   <PageTransition><AssociationDashboard /></PageTransition>
                 </ProtectedRoute>
               }
@@ -108,7 +105,7 @@ function AppRoutes() {
             <Route
               path="/association/profile"
               element={
-                <ProtectedRoute allowedRoles={['Association leader']}>
+                <ProtectedRoute allowedRoles={['ASSOCIATION_LEADER']}>
                   <PageTransition><AssociationProfile /></PageTransition>
                 </ProtectedRoute>
               }
@@ -116,7 +113,7 @@ function AppRoutes() {
             <Route
               path="/association/send-notification"
               element={
-                <ProtectedRoute allowedRoles={['Association leader']}>
+                <ProtectedRoute allowedRoles={['ASSOCIATION_LEADER']}>
                   <PageTransition><SendNotification /></PageTransition>
                 </ProtectedRoute>
               }
@@ -126,7 +123,7 @@ function AppRoutes() {
             <Route
               path="/city/dashboard"
               element={
-                <ProtectedRoute allowedRoles={['City-Admin', 'Admin']}>
+                <ProtectedRoute allowedRoles={['CITY_ADMIN', 'ADMIN']}>
                   <PageTransition><CityDashboard /></PageTransition>
                 </ProtectedRoute>
               }
@@ -134,7 +131,7 @@ function AppRoutes() {
             <Route
               path="/city/subcities"
               element={
-                <ProtectedRoute allowedRoles={['City-Admin', 'Admin']}>
+                <ProtectedRoute allowedRoles={['CITY_ADMIN', 'ADMIN']}>
                   <PageTransition><SubCitiesOverview /></PageTransition>
                 </ProtectedRoute>
               }
@@ -142,7 +139,7 @@ function AppRoutes() {
             <Route
               path="/city/subcity/:id/summary"
               element={
-                <ProtectedRoute allowedRoles={['City-Admin', 'Admin']}>
+                <ProtectedRoute allowedRoles={['CITY_ADMIN', 'ADMIN']}>
                   <PageTransition><SubCitySummary /></PageTransition>
                 </ProtectedRoute>
               }
@@ -150,7 +147,7 @@ function AppRoutes() {
             <Route
               path="/city/resource-requests"
               element={
-                <ProtectedRoute allowedRoles={['City-Admin', 'Admin']}>
+                <ProtectedRoute allowedRoles={['CITY_ADMIN', 'ADMIN']}>
                   <PageTransition><ResourceRequests /></PageTransition>
                 </ProtectedRoute>
               }
@@ -158,8 +155,16 @@ function AppRoutes() {
             <Route
               path="/city/policies"
               element={
-                <ProtectedRoute allowedRoles={['City-Admin', 'Admin']}>
+                <ProtectedRoute allowedRoles={['CITY_ADMIN', 'ADMIN']}>
                   <PageTransition><Policies /></PageTransition>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/city/customer-requests"
+              element={
+                <ProtectedRoute allowedRoles={['CITY_ADMIN', 'ADMIN']}>
+                  <PageTransition><WasteRequestsList /></PageTransition>
                 </ProtectedRoute>
               }
             />
@@ -168,7 +173,7 @@ function AppRoutes() {
             <Route
               path="/subcity/dashboard"
               element={
-                <ProtectedRoute allowedRoles={['Sub-City Admin']}>
+                <ProtectedRoute allowedRoles={['SUB_CITY_ADMIN']}>
                   <PageTransition><SubCityAdminDashboard /></PageTransition>
                 </ProtectedRoute>
               }
@@ -178,7 +183,7 @@ function AppRoutes() {
             <Route
               path="/admin/dashboard"
               element={
-                <ProtectedRoute allowedRoles={['Admin', 'City-Admin']}>
+                <ProtectedRoute allowedRoles={['ADMIN', 'CITY_ADMIN']}>
                   <PageTransition><AdminDashboard /></PageTransition>
                 </ProtectedRoute>
               }
@@ -186,7 +191,7 @@ function AppRoutes() {
             <Route
               path="/admin/association-leaders"
               element={
-                <ProtectedRoute allowedRoles={['Admin', 'City-Admin']}>
+                <ProtectedRoute allowedRoles={['ADMIN', 'CITY_ADMIN']}>
                   <PageTransition><AssociationLeadersManagement /></PageTransition>
                 </ProtectedRoute>
               }
@@ -194,7 +199,7 @@ function AppRoutes() {
             <Route
               path="/admin/association-leaders/pending"
               element={
-                <ProtectedRoute allowedRoles={['Admin', 'City-Admin']}>
+                <ProtectedRoute allowedRoles={['ADMIN', 'CITY_ADMIN']}>
                   <PageTransition><AssociationLeadersManagement /></PageTransition>
                 </ProtectedRoute>
               }
@@ -202,7 +207,7 @@ function AppRoutes() {
             <Route
               path="/admin/waste-requests"
               element={
-                <ProtectedRoute allowedRoles={['Admin', 'City-Admin', 'Sub-City Admin']}>
+                <ProtectedRoute allowedRoles={['ADMIN', 'CITY_ADMIN', 'SUB_CITY_ADMIN']}>
                   <PageTransition><WasteRequestsManagement /></PageTransition>
                 </ProtectedRoute>
               }

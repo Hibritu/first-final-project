@@ -1,0 +1,29 @@
+{
+  "welcome": "Welcome to the system",
+  "login": "Login",
+  "register": "Register",
+  "dashboard": "Dashboard",
+  "auth": {
+    "loginSuccess": "Login successful",
+    "loginFailed": "Invalid credentials",
+    "registerSuccess": "Registration successful",
+    "otpSent": "OTP sent to your phone",
+    "otpVerified": "OTP verified successfully",
+    "passwordReset": "Password reset link sent"
+  },
+  "waste": {
+    "requestCreated": "Waste collection request created",
+    "requestUpdated": "Request status updated",
+    "requestsFound": "Requests found",
+    "noRequests": "No requests found"
+  },
+  "customer": {
+    "profileUpdated": "Profile updated successfully",
+    "requestSent": "Customer request sent"
+  },
+  "admin": {
+    "leaderApproved": "Association leader approved",
+    "leaderRejected": "Association leader rejected",
+    "leadersFound": "Association leaders found"
+  }
+}

@@ -27,11 +27,27 @@ const {
  *     responses:
  *       200:
  *         description: Welcome message
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Success'
+ *       401:
+ *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       403:
+ *         description: Access denied
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
 router.get(
   "/dashboard",
   authenticate,
-  authorize("Admin", "City-Admin"),
+  authorize("Admin", "CITY_ADMIN"),
   (req, res) => {
     res.json({ message: "Welcome Admin" });
   }
@@ -48,11 +64,34 @@ router.get(
  *     responses:
  *       200:
  *         description: List of pending Association leaders
+ *         content:
+ *           application/json:
+ *             schema:
+ *               allOf:
+ *                 - $ref: '#/components/schemas/Success'
+ *                 - type: object
+ *                   properties:
+ *                     data:
+ *                       type: array
+ *                       items:
+ *                         $ref: '#/components/schemas/User'
+ *       401:
+ *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       403:
+ *         description: Access denied
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
 router.get(
   "/association-leaders/pending",
   authenticate,
-  authorize("Admin", "City-Admin"),
+  authorize("Admin", "CITY_ADMIN"),
   getPendingAssociationLeaders
 );
 
@@ -74,11 +113,34 @@ router.get(
  *     responses:
  *       200:
  *         description: List of Association leaders
+ *         content:
+ *           application/json:
+ *             schema:
+ *               allOf:
+ *                 - $ref: '#/components/schemas/Success'
+ *                 - type: object
+ *                   properties:
+ *                     data:
+ *                       type: array
+ *                       items:
+ *                         $ref: '#/components/schemas/User'
+ *       401:
+ *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       403:
+ *         description: Access denied
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
 router.get(
   "/association-leaders",
   authenticate,
-  authorize("Admin", "City-Admin"),
+  authorize("Admin", "CITY_ADMIN"),
   getAllAssociationLeaders
 );
 
@@ -116,11 +178,39 @@ router.get(
  *     responses:
  *       200:
  *         description: Association leader approved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Success'
+ *       400:
+ *         description: Bad request
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       401:
+ *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       403:
+ *         description: Access denied
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       404:
+ *         description: Association leader not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
 router.post(
   "/association-leaders/approve",
   authenticate,
-  authorize("Admin", "City-Admin"),
+  authorize("Admin", "CITY_ADMIN"),
   approveAssociationLeader
 );
 
@@ -128,7 +218,7 @@ router.post(
  * @swagger
  * /admin/association-leaders/reject:
  *   post:
- *     summary: Reject/Unapprove Association leader
+ *     summary: Reject Association leader
  *     tags: [Admin]
  *     security:
  *       - bearerAuth: []
@@ -144,14 +234,45 @@ router.post(
  *               leader_id:
  *                 type: integer
  *                 example: 5
+ *               reason:
+ *                 type: string
+ *                 example: "Documentation incomplete"
  *     responses:
  *       200:
- *         description: Association leader approval revoked
+ *         description: Association leader rejected successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Success'
+ *       400:
+ *         description: Bad request
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       401:
+ *         description: Unauthorized
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       403:
+ *         description: Access denied
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
+ *       404:
+ *         description: Association leader not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Error'
  */
 router.post(
   "/association-leaders/reject",
   authenticate,
-  authorize("Admin", "City-Admin"),
+  authorize("Admin", "CITY_ADMIN"),
   rejectAssociationLeader
 );
 

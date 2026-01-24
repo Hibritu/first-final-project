@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import Navbar from '../../components/Navbar'
-import Footer from '../../components/Footer'
+import CityLayout from '../../components/CityLayout'
 import api from '../../services/api'
 import toast from 'react-hot-toast'
 
@@ -35,16 +34,10 @@ const SubCitySummary = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <Navbar />
-      <main className="flex-grow py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <Link to="/city/subcities" className="text-primary-600 hover:underline mb-2 inline-block">
-              ← Back to Sub-Cities
-            </Link>
-            <h1 className="text-3xl font-bold text-gray-900">{summary?.sub_city} - Summary</h1>
-          </div>
+    <CityLayout
+      title={`${summary?.sub_city} - Summary`}
+      subtitle="Detailed overview of sub-city performance"
+    >
 
           {/* Statistics */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
@@ -117,10 +110,7 @@ const SubCitySummary = () => {
               ))}
             </div>
           </div>
-        </div>
-      </main>
-      <Footer />
-    </div>
+    </CityLayout>
   )
 }
 

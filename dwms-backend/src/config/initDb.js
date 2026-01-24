@@ -18,57 +18,114 @@ async function initDatabase() {
     // Switch to the database
     await connection.query(`USE ${process.env.DB_NAME}`);
 
-    // Create users table
-    const createUsersTable = `
-      CREATE TABLE IF NOT EXISTS users (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        name VARCHAR(255) NOT NULL,
-        email VARCHAR(255) NOT NULL UNIQUE,
-        password VARCHAR(255) NOT NULL,
-        role VARCHAR(50) NOT NULL,
-        otp_code INT,
-        otp_expires DATETIME,
-        is_verified BOOLEAN DEFAULT FALSE,
-        is_approved BOOLEAN DEFAULT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    // 1. Create cities table
+    const createCitiesTable = `
+      CREATE TABLE IF NOT EXISTS cities (
+        city_id INT AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100) NOT NULL
       ) ENGINE=InnoDB;
     `;
+    await connection.query(createCitiesTable);
+    console.log("Cities table ensured.");
 
+    // 2. Create sub_cities table
+    const createSubCitiesTable = `
+      CREATE TABLE IF NOT EXISTS sub_cities (
+        sub_city_id INT AUTO_INCREMENT PRIMARY KEY,
+        city_id INT NOT NULL,
+        name VARCHAR(100) NOT NULL,
+        FOREIGN KEY (city_id) REFERENCES cities(city_id)
+          ON DELETE CASCADE
+      ) ENGINE=InnoDB;
+    `;
+    await connection.query(createSubCitiesTable);
+    console.log("Sub cities table ensured.");
+
+    // 3. Create municipality_rules table
+    const createMunicipalityRulesTable = `
+      CREATE TABLE IF NOT EXISTS municipality_rules (
+        rule_id INT AUTO_INCREMENT PRIMARY KEY,
+        kebele_type VARCHAR(50) NOT NULL UNIQUE,
+        threshold_percent FLOAT NOT NULL,
+        area_importance_weight FLOAT NOT NULL
+      ) ENGINE=InnoDB;
+    `;
+    await connection.query(createMunicipalityRulesTable);
+    console.log("Municipality rules table ensured.");
+
+    // 4. Create kebeles table
+    const createKebelesTable = `
+      CREATE TABLE IF NOT EXISTS kebeles (
+        kebele_id INT AUTO_INCREMENT PRIMARY KEY,
+        sub_city_id INT NOT NULL,
+        rule_id INT NOT NULL,  
+        name VARCHAR(100) NOT NULL,
+        population INT NOT NULL,
+        waste_rate_per_person FLOAT NOT NULL,
+        max_capacity_kg FLOAT NOT NULL,
+        last_collection_date DATE,
+        FOREIGN KEY (sub_city_id) REFERENCES sub_cities(sub_city_id) ON DELETE CASCADE,
+        FOREIGN KEY (rule_id) REFERENCES municipality_rules(rule_id)
+      ) ENGINE=InnoDB;
+    `;
+    await connection.query(createKebelesTable);
+    console.log("Kebeles table ensured.");
+
+    // 5. Create users table
+    const createUsersTable = `
+      CREATE TABLE IF NOT EXISTS users (
+        user_id INT AUTO_INCREMENT PRIMARY KEY,
+        role ENUM(
+          'CITY_ADMIN',
+          'SUB_CITY_ADMIN',
+          'ASSOCIATION_LEADER',
+          'CITIZEN'
+        ) NOT NULL,
+        email VARCHAR(150) UNIQUE NOT NULL,
+        password_hash VARCHAR(255) NOT NULL,
+        phone_number VARCHAR(20),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB;
+    `;
     await connection.query(createUsersTable);
-    
-    // Add is_approved column if it doesn't exist (for existing databases)
-    try {
-      const [columns] = await connection.query(`
-        SELECT COLUMN_NAME 
-        FROM INFORMATION_SCHEMA.COLUMNS 
-        WHERE TABLE_SCHEMA = DATABASE() 
-        AND TABLE_NAME = 'users' 
-        AND COLUMN_NAME = 'is_approved'
-      `);
-      
-      if (columns.length === 0) {
-        await connection.query(`
-          ALTER TABLE users 
-          ADD COLUMN is_approved BOOLEAN DEFAULT NULL
-        `);
-        console.log("is_approved column added to users table.");
-      }
-    } catch (err) {
-      console.log("Note: Error checking/adding is_approved column:", err.message);
-    }
-
     console.log("Users table ensured.");
 
+    // 6. Create city_admins table
+    const createCityAdminsTable = `
+      CREATE TABLE IF NOT EXISTS city_admins (
+        city_admin_id INT AUTO_INCREMENT PRIMARY KEY,
+        user_id INT NOT NULL,
+        first_name VARCHAR(100) NOT NULL,
+        last_name VARCHAR(100) NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES users(user_id)
+          ON DELETE CASCADE
+      ) ENGINE=InnoDB;
+    `;
+    await connection.query(createCityAdminsTable);
+    console.log("City admins table ensured.");
+
+    // 7. Create subcity_admins table
+    const createSubcityAdminsTable = `
+      CREATE TABLE IF NOT EXISTS subcity_admins (
+        subcity_admin_id INT AUTO_INCREMENT PRIMARY KEY,
+        user_id INT NOT NULL,
+        sub_city_id INT NOT NULL,
+        first_name VARCHAR(100) NOT NULL,
+        last_name VARCHAR(100) NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES users(user_id)
+          ON DELETE CASCADE,
+        FOREIGN KEY (sub_city_id) REFERENCES sub_cities(sub_city_id)
+          ON DELETE CASCADE
+      ) ENGINE=InnoDB;
+    `;
+    await connection.query(createSubcityAdminsTable);
+    console.log("Subcity admins table ensured.");
+
+    // Create additional tables for the existing system
     // Create waste_requests table
     const { createWasteRequestTable } = require("../models/wasteRequestModel");
     await connection.query(createWasteRequestTable);
     console.log("Waste requests table ensured.");
-
-    // Create kebeles table
-    const { createKebeleTable } = require("../models/kebeleModel");
-    await connection.query(createKebeleTable);
-    console.log("Kebeles table ensured.");
 
     // Create associations table
     const { createAssociationTable, createAssociationKebeleTable } = require("../models/associationModel");
@@ -101,34 +158,6 @@ async function initDatabase() {
     const { createPolicyTable } = require("../models/policyModel");
     await connection.query(createPolicyTable);
     console.log("Policies table ensured.");
-
-    // Create sub_cities table
-    const { createSubCityTable } = require("../models/subCityModel");
-    await connection.query(createSubCityTable);
-    console.log("Sub cities table ensured.");
-
-    // Add weight_kg column to waste_requests if it doesn't exist
-    try {
-      const [columns] = await connection.query(`
-        SELECT COLUMN_NAME 
-        FROM INFORMATION_SCHEMA.COLUMNS 
-        WHERE TABLE_SCHEMA = DATABASE() 
-        AND TABLE_NAME = 'waste_requests' 
-        AND COLUMN_NAME = 'weight_kg'
-      `);
-      
-      if (columns.length === 0) {
-        await connection.query(`
-          ALTER TABLE waste_requests 
-          ADD COLUMN weight_kg DECIMAL(10, 2) DEFAULT NULL
-        `);
-        console.log("Weight column added to waste_requests.");
-      } else {
-        console.log("Weight column already exists in waste_requests.");
-      }
-    } catch (err) {
-      console.log("Note: Error checking/adding weight_kg column:", err.message);
-    }
 
     console.log("Database initialization completed successfully!");
   } catch (err) {

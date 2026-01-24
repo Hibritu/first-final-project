@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import Navbar from '../../components/Navbar'
-import Footer from '../../components/Footer'
 import { Users, CheckCircle, Package, FileText, Settings } from 'lucide-react'
+import SidebarLayout from '../../components/SidebarLayout'
+import AdminSidebar from '../../components/AdminSidebar'
 
 const AdminDashboard = () => {
   const cards = [
@@ -37,45 +37,43 @@ const AdminDashboard = () => {
   ]
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <Navbar />
-      <main className="flex-grow py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Admin Dashboard</h1>
-            <p className="text-gray-600 mb-8">Manage the Digital Waste Management System</p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {cards.map((card, index) => {
-                const Icon = card.icon
-                return (
-                  <motion.div
-                    key={card.title}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                  >
-                    <Link
-                      to={card.link}
-                      className="card hover:shadow-lg transition-shadow block"
-                    >
-                      <Icon className={`w-12 h-12 ${card.color} mb-4`} />
-                      <h3 className="text-xl font-semibold mb-2">{card.title}</h3>
-                      <p className="text-gray-600">{card.description}</p>
-                    </Link>
-                  </motion.div>
-                )
-              })}
-            </div>
-          </motion.div>
+    <SidebarLayout
+      Sidebar={AdminSidebar}
+      title="Admin Dashboard"
+      subtitle="Manage approvals and system resources"
+      userLabel="Admin"
+      userEmail=""
+      userInitials="AD"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {cards.map((card, index) => {
+            const Icon = card.icon
+            return (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Link
+                  to={card.link}
+                  className="card hover:shadow-lg transition-shadow block"
+                >
+                  <Icon className={`w-10 h-10 ${card.color} mb-4`} />
+                  <h3 className="text-lg font-semibold mb-1 text-gray-900 dark:text-slate-50">{card.title}</h3>
+                  <p className="text-sm text-gray-600 dark:text-slate-300">{card.description}</p>
+                </Link>
+              </motion.div>
+            )
+          })}
         </div>
-      </main>
-      <Footer />
-    </div>
+      </motion.div>
+    </SidebarLayout>
   )
 }
 

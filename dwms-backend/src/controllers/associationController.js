@@ -5,9 +5,9 @@ const getProfile = async (req, res) => {
   try {
     const userId = req.user.id;
 
-    // Check if user is approved
+    // Validate user exists
     const [userRows] = await pool.query(
-      "SELECT id, is_approved FROM users WHERE id = ?",
+      "SELECT user_id FROM users WHERE user_id = ? LIMIT 1",
       [userId]
     );
 
@@ -18,65 +18,41 @@ const getProfile = async (req, res) => {
       });
     }
 
-    const user = userRows[0];
-
-    // Check approval status
-    if (!user.is_approved) {
-      return res.status(403).json({
-        success: false,
-        error: "Your account is pending approval. Please wait for admin approval before accessing your profile.",
-        pending_approval: true
-      });
-    }
-
-    // Get association info
+    // Get association info (new schema)
     const [assocRows] = await pool.query(
-      `SELECT a.id, a.name, a.sub_city
-       FROM associations a
-       WHERE a.leader_id = ?
+      `SELECT a.association_id, a.name
+       FROM association_leaders al
+       JOIN associations a ON al.association_id = a.association_id
+       WHERE al.user_id = ?
        LIMIT 1`,
       [userId]
     );
 
     if (!assocRows.length) {
-      // Return empty profile if no association yet (but user is approved)
       return res.json({
         success: true,
         data: {
           association_name: null,
           assigned_kebeles: [],
           tasks_today: 0,
-          message: "No association found. Please contact an administrator to create an association for your account."
+          message: "No association found for this account. Please contact an administrator."
         }
       });
     }
 
     const association = assocRows[0];
 
-    // Get assigned kebeles
-    const [kebeleRows] = await pool.query(
-      `SELECT k.id, k.name, ak.status
-       FROM association_kebeles ak
-       JOIN kebeles k ON ak.kebele_id = k.id
-       WHERE ak.association_id = ?`,
-      [association.id]
-    );
+    // New schema does not have association_kebeles; keep empty for now
+    const assignedKebeles = [];
 
-    const assignedKebeles = kebeleRows.map(k => ({
-      kebele_id: k.id,
-      kebele_name: k.name,
-      current_status: k.status || "ASSIGNED"
-    }));
-
-    // Count tasks for today (requests pending in assigned kebeles)
+    // Count tasks for today from collection_tasks
     const [taskRows] = await pool.query(
       `SELECT COUNT(*) as count
-       FROM customer_requests cr
-       JOIN association_kebeles ak ON cr.kebele_id = ak.kebele_id
-       WHERE ak.association_id = ?
-       AND cr.status = 'Pending'
-       AND DATE(cr.created_at) = CURDATE()`,
-      [association.id]
+       FROM collection_tasks ct
+       WHERE ct.association_id = ?
+       AND DATE(ct.created_at) = CURDATE()
+       AND ct.status IN ('PENDING','ASSIGNED','ACCEPTED','IN_PROGRESS')`,
+      [association.association_id]
     );
 
     const tasksToday = taskRows[0]?.count || 0;
@@ -111,9 +87,9 @@ const sendNotification = async (req, res) => {
       });
     }
 
-    // Check if user is approved
+    // Check if user exists and is an association leader
     const [userRows] = await pool.query(
-      "SELECT id, is_approved FROM users WHERE id = ?",
+      "SELECT user_id, role FROM users WHERE user_id = ?",
       [userId]
     );
 
@@ -126,18 +102,17 @@ const sendNotification = async (req, res) => {
 
     const user = userRows[0];
 
-    // Check approval status
-    if (!user.is_approved) {
+    // Check if user is an association leader
+    if (user.role !== 'ASSOCIATION_LEADER') {
       return res.status(403).json({
         success: false,
-        error: "Your account is pending approval. Please wait for admin approval before sending notifications.",
-        pending_approval: true
+        error: "Only association leaders can send notifications"
       });
     }
 
-    // Get association id
+    // Get association id for this leader
     const [assocRows] = await pool.query(
-      "SELECT id FROM associations WHERE leader_id = ? LIMIT 1",
+      "SELECT association_id FROM association_leaders WHERE user_id = ? LIMIT 1",
       [userId]
     );
 
@@ -148,7 +123,7 @@ const sendNotification = async (req, res) => {
       });
     }
 
-    const associationId = assocRows[0].id;
+    const associationId = assocRows[0].association_id;
 
     // Insert notification
     const [result] = await pool.query(
@@ -158,7 +133,7 @@ const sendNotification = async (req, res) => {
         associationId,
         title,
         message,
-        target_audience || "ALL",
+        target_audience || 'ALL',
         kebele_id || null
       ]
     );

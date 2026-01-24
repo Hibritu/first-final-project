@@ -1,0 +1,45 @@
+{
+  "welcome": "Welcome to the system",
+  "home": {
+    "hero": {
+      "badge": "Smart waste management",
+      "title": "Clean cities,\nbetter living",
+      "subtitle": "Request waste collection, track progress, and keep your community clean.",
+      "primaryCta": "Get started",
+      "secondaryCta": "Learn more"
+    },
+    "features": {
+      "items": {
+        "smartCollection": {
+          "title": "Smart collection",
+          "desc": "Create and track waste pickup requests in seconds."
+        },
+        "communityDriven": {
+          "title": "Community driven",
+          "desc": "Coordinate residents, associations, and collectors in one place."
+        },
+        "analytics": {
+          "title": "Analytics",
+          "desc": "See service performance and trends with clear insights."
+        },
+        "secure": {
+          "title": "Secure",
+          "desc": "Reliable access and safer data handling by design."
+        }
+      }
+    },
+    "stats": {
+      "requests": "Requests",
+      "cities": "Cities",
+      "users": "Users",
+      "satisfaction": "Satisfaction"
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register"
+  }
+}
