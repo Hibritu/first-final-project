@@ -1,5 +1,5 @@
-import { useTranslation } from 'react-i18next'
 import { Globe } from 'lucide-react'
+import { useTranslation } from '../hooks/useTranslation'
 
 const languages = {
   en: { name: 'English', flag: '🇺🇸' },

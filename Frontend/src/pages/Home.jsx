@@ -17,7 +17,7 @@ import {
   Shield,
   ArrowRight,
 } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "../hooks/useTranslation";
 
 const Home = () => {
   const { t } = useTranslation();
